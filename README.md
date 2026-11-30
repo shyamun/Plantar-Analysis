@@ -1,6 +1,6 @@
 # Plantar Pose Analysis 1.3
 
-One desktop app for the 16 × 16 velostat pressure mat, the cameras and the cloud — four parts working together:
+One desktop app for the 16 × 16 velostat pressure mat, the cameras and the cloud - four parts working together:
 
 | Part | What it does | Where |
 |---|---|---|
@@ -15,66 +15,66 @@ installed next to it (both can use the same data folder).
 
 **New in 1.3** (details, the model check, file list and test report: `CHANGES_PlantarPoseAnalysis_v1.3.md`)
 
-* **Built-in arthritis model, the Predict default** — the colleague's logistic regression
+* **Built-in arthritis model, the Predict default** - the colleague's logistic regression
   (`arthritis_predictor_cleaned.joblib`: age, BMI and 36 numbers of the Spot Marching report → Healthy /
   Arthritis, cut-off 42.7 %) is written into the app (`core/arthritis_model.py`, identical to the file to
   1e-12). **Predict** uses it without any model being trained or saved and shows e.g.
   `Arthritis · P(arthritis) 45.8 %`. Settings → Predictor → *Set as default for Predict* chooses another model.
-  Its accuracy could not be checked here (no validation data came with it) and it weighs age and BMI most —
+  Its accuracy could not be checked here (no validation data came with it) and it weighs age and BMI most -
   read section 1 of the CHANGES file before relying on it.
-* **Pressures in N/m²** — average and maximum pressures everywhere (views, hover, reports) in N/m² (= Pa,
+* **Pressures in N/m²** - average and maximum pressures everywhere (views, hover, reports) in N/m² (= Pa,
   1 kPa = 1000 N/m²), the new default; kPa and g/cm² stay in Settings → General. Stored files are unchanged.
-* `tools/report_parameter_extraction.py` — the colleague's report extraction script, reading N/m² reports
+* `tools/report_parameter_extraction.py` - the colleague's report extraction script, reading N/m² reports
   correctly too.
 
 **From 1.2** (details, every parameter, file list and test report: `CHANGES_PlantarPoseAnalysis_v1.2.md`)
 
-* **More pose parameters**, each from the view it belongs to — front camera: ankle turn (**0 = straight,
+* **More pose parameters**, each from the view it belongs to - front camera: ankle turn (**0 = straight,
   + outward, − inward**), trunk lean sideways, pelvis / shoulder / head tilt, sideways sway, knee alignment;
   side camera: ankle up / down (0 = right angle, + toes up), forward trunk lean, head forward, plumb line, thigh
   (hip) angle, front-back sway, walking heel strike / toe off → stance, swing, stride, cadence; Spot Marching:
   steps, cadence, knee lift, symmetry; Postural: eyes closed / eyes open sway ratio. Knee angle as before.
-* **Everything in CSV** — `pose/<clip>_angles.csv` (every parameter, every frame), `pose/<clip>_summary.csv`
+* **Everything in CSV** - `pose/<clip>_angles.csv` (every parameter, every frame), `pose/<clip>_summary.csv`
   (every summary value), `pose/pose_summary.csv` (all clips of the folder + the eyes closed / open ratio).
-* **Show / hide** — *Settings → Cameras & Pose → Shown in Pose Analysis* or the **Parameters** button choose
+* **Show / hide** - *Settings → Cameras & Pose → Shown in Pose Analysis* or the **Parameters** button choose
   the tiles and curves (the CSV files always have all).
 * **Front and side side by side** on one time line, the values of each view under its video, taller curve
   rows (drag the bar under them, or **Enlarge** for a window with zoom).
 * **One camera → two files**: `front_<test>.mp4` and `side_<test>.mp4` (identical copies, OpenPose runs once),
-  skeleton videos `front_skeleton_<test>.mp4` / `side_skeleton_<test>.mp4` — written by themselves after the
+  skeleton videos `front_skeleton_<test>.mp4` / `side_skeleton_<test>.mp4` - written by themselves after the
   analysis (*Save the skeleton videos after each analysis*, on by default) or with *Export skeleton video*.
   All of them go to Google Drive with the session.
 
 **From 1.1** (details, file list and test report: `CHANGES_PlantarPoseAnalysis_v1.1.md`)
 
-* **Predictor** — the complete Spot Marching Predictor of v38.17: *Predict* in the session header (Data
+* **Predictor** - the complete Spot Marching Predictor of v38.17: *Predict* in the session header (Data
   Retrieval and Data Processing), Settings → Predictor (datasets, models, *Predict all sessions*),
   `tools/spot_marching_pipeline.py`, `Predictor_Reference_Data/`. Unchanged: features, preprocessing, models.
   See `PREDICTOR_SETUP.md`.
-* **Google Drive, direct** — each user connects his / her own Google account in the browser (OAuth 2.0); no
+* **Google Drive, direct** - each user connects his / her own Google account in the browser (OAuth 2.0); no
   Google Drive for Desktop, no JSON file per user. The developer adds the app's OAuth client once
   (`config/google_oauth_client.json`). Uploads run in the background and never touch the local test.
   See `GOOGLE_DRIVE_SETUP.md` (part A developer, part B users).
 
 **From 1.0** (details: `CHANGES_PlantarPoseAnalysis_v1.0.md`)
 
-* **Live View from the moment the app opens** — the pressure heatmap on the left, the front and side camera
+* **Live View from the moment the app opens** - the pressure heatmap on the left, the front and side camera
   on the right. A panel whose device is missing says **"not connected"** (the mat reconnects by itself).
   *Settings → General → Live view* has two switches: **Mat live data** and **Camera live data**. Off = as
   before: the panel shows something only while a test runs.
-* **Cameras** — for now the PC webcam serves as both front and side camera (it is opened, recorded and
+* **Cameras** - for now the PC webcam serves as both front and side camera (it is opened, recorded and
   analysed once). When the Raspberry Pi cameras are ready, type their stream address in
   *Settings → Cameras & Pose* (`http://…/stream.mjpg` or `rtsp://…`).
-* **Recording with every test** — Static: a picture at the capture. Postural: one clip per phase (eyes
-  open, eyes closed — not the preview or the pause). Spot Marching: a picture of the baseline, a clip of
+* **Recording with every test** - Static: a picture at the capture. Postural: one clip per phase (eyes
+  open, eyes closed - not the preview or the pause). Spot Marching: a picture of the baseline, a clip of
   the marching, and the clips of its Postural test. Dynamic: a picture of the static stance and a clip of
   the walk. Clips start on the same clock as the mat recording. They go to `<session>/Camera`; a discarded
   test leaves nothing behind.
-* **Pose Analysis page** (`Ctrl+4`) — every clip with its skeleton, play / seek, the five angles of the
+* **Pose Analysis page** (`Ctrl+4`) - every clip with its skeleton, play / seek, the five angles of the
   frame shown, angle curves over the clip (click to jump), detection quality, Excel / CSV tables and an
   exported skeleton video. Clips are analysed **in the background right after a test** (switchable), one
   at a time, and the analysis **waits while a test is being recorded**.
-* **Fast OpenPose** — the person is found once, then only a box around them goes through the network
+* **Fast OpenPose** - the person is found once, then only a box around them goes through the network
   (several times fewer pixels, the same angles), at 10 / 15 / all frames per second of video
   (*Fast / Balanced / Most accurate*); frames in between get interpolated joints.
 
@@ -83,11 +83,11 @@ installed next to it (both can use the same data folder).
 ## 1. Put it on your Desktop (one time)
 
 1. Open `create_desktop_shortcut.py` in VS Code and press **Run**
-   (that way it uses the same Python as your project) — or double-click
+   (that way it uses the same Python as your project) - or double-click
    **`Create Desktop Shortcut.bat`**.
 2. It installs any missing packages from `requirements.txt`, prepares the
    colour lookup tables, fetches the **OpenPose model** (`models/body_25/pose_iter_584000.caffemodel`,
-   105 MB, once — copied from a Gait Pose Studio folder on this PC when there is one, otherwise
+   105 MB, once - copied from a Gait Pose Studio folder on this PC when there is one, otherwise
    downloaded) and creates **Plantar Pose Analysis** on your Desktop and in the Start menu.
    The **Plantar Analysis** shortcut of the older app stays as it is.
 3. Double-click the icon. A splash screen shows while the libraries load,
@@ -139,7 +139,7 @@ python main.py
    v38.2: Settings → General → **Process each test right after it is saved** processes every test straight away
    (its processed data is kept) and opens it in Data Processing.
 
-**Data Processing** (`Ctrl+3`) — the same session list. **Process** makes a session's frames,
+**Data Processing** (`Ctrl+3`) - the same session list. **Process** makes a session's frames,
 COP / MAX pictures and analysis, then shows it exactly like Data Retrieval; **Delete processed data**
 removes them again (never the raw recording, videos or static images). Settings → Data Processing →
 *Save processed data permanently* decides whether processed data stays (on) or is deleted when you
@@ -150,7 +150,7 @@ v38.10: **Delete 1st 5 seconds** (same tab) cuts the first 5 s of the eyes-open 
 processed data is deleted – once per video (a `video_EyesOpen_first_5s_removed.csv` mark is saved next to it), with a
 progress bar and the stats at the end (`CHANGES_v38_10.md`).
 
-**Data Retrieval** (`Ctrl+2`, `F5` refreshes) — pick subject → Static /
+**Data Retrieval** (`Ctrl+2`, `F5` refreshes) - pick subject → Static /
 Postural → session (newest first, with search). A dot shows whether a session is processed; one
 that isn't says *Not processed yet* with a button to open it in Data Processing.
 - *Static:* heatmap, maximum pressure, COP + combined CG, Static Info and
@@ -166,11 +166,11 @@ that isn't says *Not processed yet* with a button to open it in Data Processing.
   - **Pressure** – max / average pressure per frame, eyes open vs closed
     (computed in parallel in the background, then cached), hover read-out.
 
-**Print report** (`Ctrl+P` or the printer button) — choose the sections,
+**Print report** (`Ctrl+P` or the printer button) - choose the sections,
 the PDF is built in the background and opens when it's ready. Charts use
 what you see on screen (toggles, zoom, unit, Advanced View).
 
-**Settings** (`Ctrl+,`) — theme (5), accent colour, white or themed graphs,
+**Settings** (`Ctrl+,`) - theme (5), accent colour, white or themed graphs,
 pressure unit (N/m² – the 1.3 default – / kPa / g/cm²), serial port (**Scan** lists connected ports),
 data folder, reports folder, report options.
 
@@ -431,11 +431,11 @@ reads the old text sketch. Details, checks and the first-run steps: `CHANGES_v38
 ## Plantar Pose Analysis 1.0 – cameras and OpenPose
 
 **Settings → General → Live view**
-* *Mat live data* — the heatmap is live while no test runs. The COM port is then kept open by this app:
+* *Mat live data* - the heatmap is live while no test runs. The COM port is then kept open by this app:
   close the app (or switch this off) before uploading to the Arduino, opening the Serial Monitor or starting
   the older Plantar Analysis app on the same port. A test takes over the open connection, so it starts
   without the 2 s Arduino restart.
-* *Camera live data* — the camera panels are live while no test runs (the webcam light stays on). Off: the
+* *Camera live data* - the camera panels are live while no test runs (the webcam light stays on). Off: the
   cameras switch on with a test and off after it.
 
 **Settings → Cameras & Pose**
@@ -445,15 +445,15 @@ reads the old text sketch. Details, checks and the first-run steps: `CHANGES_v38
   20–35 MB per minute per camera.
 * *Analyse the clips right after a test*, *Speed*: Fast / Balanced (default) / Most accurate.
 
-**Where the camera files go** — `<session>/Camera/`: `front_EyesOpen.mp4` + `side_EyesOpen.mp4` (1.2: one camera for
+**Where the camera files go** - `<session>/Camera/`: `front_EyesOpen.mp4` + `side_EyesOpen.mp4` (1.2: one camera for
 both views is saved as both files; sessions saved before 1.2 have `front_side_EyesOpen.mp4`), `<clip>_frames.csv` (the time of every video frame and of the camera
-picture it holds — a picture the camera delivered late is repeated, never stretched), pictures such as
+picture it holds - a picture the camera delivered late is repeated, never stretched), pictures such as
 `front_side_Static.jpg`, and `camera_meta.json`. The analysis goes to `<session>/Camera/pose/`:
 `<clip>_keypoints.npz`, `<clip>_angles.csv`, `<clip>_gait.xlsx`, `<clip>_pose.json` (how it was analysed,
 written last) and, when exported, `<clip>_skeleton.mp4`. Spot Marching: its Postural test has its own
 `Postural/Camera/`. Nothing else in a session changes: the mat files, videos and processing are as in v38.11.
 
-**What to trust** — one camera standing in for both views gives knee / ankle angles that are right when it
+**What to trust** - one camera standing in for both views gives knee / ankle angles that are right when it
 looks at the subject from the side, and a trunk lean that is right when it looks from the front. With the
 two Raspberry Pi cameras each view is analysed for what it shows. The angles are 2-D angles in the picture.
 The quality line under the picture says how often the person was found, how sure OpenPose was and how much
